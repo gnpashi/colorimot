@@ -341,13 +341,9 @@
     <option value="retro">Retro</option>
   </select>
 
-  <button class="icon-btn" id="share-image" type="button" aria-label="Share this palette as an image" title="Share as image">
+  <button class="ghost" id="menu-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Share">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"></circle><circle cx="6" cy="12" r="2.6"></circle><circle cx="18" cy="19" r="2.6"></circle><path d="m8.3 10.7 7.4-4.4M8.3 13.3l7.4 4.4"></path></svg>
-  </button>
-
-  <button class="ghost" id="menu-btn" type="button" aria-haspopup="true" aria-expanded="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
-    <span>Export</span>
+    <span>Share</span>
   </button>
 
   <button class="primary" id="generate" type="button" title="Generate (Space)">
@@ -356,7 +352,11 @@
   </button>
 </header>
 
-<div class="menu" id="menu" hidden role="menu" aria-label="Export">
+<div class="menu" id="menu" hidden role="menu" aria-label="Share palette">
+  <button type="button" role="menuitem" data-act="share">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"></circle><circle cx="6" cy="12" r="2.6"></circle><circle cx="18" cy="19" r="2.6"></circle><path d="m8.3 10.7 7.4-4.4M8.3 13.3l7.4 4.4"></path></svg>
+    Share palette as image
+  </button>
   <button type="button" role="menuitem" data-act="copy-hex">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
     Copy all HEX codes
@@ -1160,7 +1160,6 @@
 
   /* ================================================================== events */
   els.generate.addEventListener("click", () => generate(true));
-  document.getElementById("share-image").addEventListener("click", shareImage);
   document.getElementById("generate-fab").addEventListener("click", () => generate(true));
   els.undo.addEventListener("click", undo);
   els.redo.addEventListener("click", redo);
@@ -1194,6 +1193,7 @@
     const action = button.getAttribute("data-act");
     if (action === "copy-hex") copyText(state.palette.map((c) => c.hex.toUpperCase()).join(", "), "HEX codes copied");
     if (action === "copy-css") copyText(cssVariables(), "CSS variables copied");
+    if (action === "share") shareImage();
     if (action === "png") downloadImage();
     if (action === "link") copyText(shareUrl(), "Link copied");
   });
