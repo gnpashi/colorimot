@@ -1,0 +1,27 @@
+# colorim
+
+A single-file palette generator that uses real colour-harmony maths instead of five random
+RGB values. Vanilla HTML/CSS/JS, no build step, no dependencies, no network requests.
+
+## What it does
+
+- Generates five-colour palettes in **OKLCH**, so lightness and chroma changes look even to
+  the eye rather than to the RGB cube.
+- Six harmony strategies (analogous, monochrome, complementary, split-complementary,
+  triadic, curated with a neutral and an accent), plus six moods that change the ranges
+  rather than swapping in presets.
+- Rejects unbalanced candidates: colours too close together, flat lightness, five shouting
+  hues, a single chroma outlier, accidental near-blacks, and hues that drift away from the
+  strategy.
+- Lock any colour (or all five) and the rest is generated around your choice.
+- Copy HEX, copy CSS variables, download an SVG, share a link that recreates the palette.
+- Undo/redo, localStorage persistence, and a URL palette always wins over stored state.
+
+## Keyboard
+
+- `Space` — new palette (ignored while typing)
+- `Ctrl/Cmd + Z` — undo, `Ctrl/Cmd + Shift + Z` (or `Ctrl + Y`) — redo
+
+## Deploy
+
+Upload `index.html` to Netlify Drop. That is the entire project.
