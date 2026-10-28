@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>colorim — colour palettes that actually look good</title>
+<title>colorimot — colour palettes that actually look good</title>
 <meta name="description" content="A fast palette generator with real colour-harmony maths. Lock what you like, generate the rest.">
 <meta name="theme-color" content="#f7f5f2">
 <meta property="og:type" content="website">
-<meta property="og:title" content="colorim">
+<meta property="og:title" content="colorimot">
 <meta property="og:description" content="Five colours, picked with colour theory instead of dice.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f7f5f2'/%3E%3Crect x='6' y='6' width='6' height='20' rx='3' fill='%23d9534f'/%3E%3Crect x='13' y='6' width='6' height='20' rx='3' fill='%23e2b13c'/%3E%3Crect x='20' y='6' width='6' height='20' rx='3' fill='%234f7d8c'/%3E%3C/svg%3E">
 <style>
@@ -319,7 +319,7 @@
       <circle cx="8" cy="8" r="3.2"></circle><circle cx="16" cy="8" r="3.2"></circle>
       <circle cx="6" cy="15" r="3.2"></circle><circle cx="18" cy="15" r="3.2"></circle>
     </svg>
-    <span class="mark">color<span class="tail">im</span></span>
+    <span class="mark">color<span class="tail">imot</span></span>
   </div>
 
   <div class="group">
@@ -341,13 +341,17 @@
     <option value="retro">Retro</option>
   </select>
 
+  <button class="icon-btn" id="share-image" type="button" aria-label="Share this palette as an image" title="Share as image">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"></circle><circle cx="6" cy="12" r="2.6"></circle><circle cx="18" cy="19" r="2.6"></circle><path d="m8.3 10.7 7.4-4.4M8.3 13.3l7.4 4.4"></path></svg>
+  </button>
+
   <button class="ghost" id="menu-btn" type="button" aria-haspopup="true" aria-expanded="false">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
     <span>Export</span>
   </button>
 
   <button class="primary" id="generate" type="button" title="Generate (Space)">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v4M3 5h4"></path><path d="M19 17v4M17 19h4"></path><path d="M13 3.5 15 8l4.5 2-4.5 2-2 4.5-2-4.5L6.5 10 11 8z"></path></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20 21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg>
     <span>Generate</span>
   </button>
 </header>
@@ -361,20 +365,20 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 8-4 4 4 4"></path><path d="m15 8 4 4-4 4"></path></svg>
     Copy CSS variables
   </button>
-  <button type="button" role="menuitem" data-act="svg">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18M9 10v10M15 10v10"></path></svg>
-    Download SVG
+  <button type="button" role="menuitem" data-act="png">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="8.6" cy="9.4" r="1.7"></circle><path d="m4 17 4.6-4.6a1.6 1.6 0 0 1 2.2 0L16 17"></path><path d="m14.4 14.6 1.9-1.9a1.6 1.6 0 0 1 2.2 0L20 14.3"></path></svg>
+    Download image (PNG)
   </button>
-  <button type="button" role="menuitem" data-act="share">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"></circle><circle cx="6" cy="12" r="2.6"></circle><circle cx="18" cy="19" r="2.6"></circle><path d="m8.3 10.7 7.4-4.4M8.3 13.3l7.4 4.4"></path></svg>
-    Share this palette
+  <button type="button" role="menuitem" data-act="link">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"></path><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"></path></svg>
+    Copy palette link
   </button>
 </div>
 
 <main class="palette" id="palette" aria-label="Current palette"></main>
 
 <button class="primary fab" id="generate-fab" type="button">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v4M3 5h4"></path><path d="M19 17v4M17 19h4"></path><path d="M13 3.5 15 8l4.5 2-4.5 2-2 4.5-2-4.5L6.5 10 11 8z"></path></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20 21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg>
   <span>Generate</span>
 </button>
 
@@ -726,7 +730,7 @@
   }
 
   /* ================================================================== state */
-  const STORAGE_KEY = "colorim.v1";
+  const STORAGE_KEY = "colorimot.v1";
   const MAX_HISTORY = 60;
 
   const state = {
@@ -858,6 +862,7 @@
     els.undo.disabled = state.index <= 0;
     els.redo.disabled = state.index >= state.history.length - 1;
     els.mood.value = state.mood;
+    warmShareImage();
     document.documentElement.style.setProperty("--ink", "#17161a");
   }
 
@@ -995,62 +1000,176 @@
     return ":root {\n" + lines.join("\n") + "\n}";
   }
 
-  function paletteSvg() {
-    const width = 1000;
-    const strip = 180;
-    const height = strip * 5;
-    const labelFor = (hex) => hex.toUpperCase();
+  /* The shared picture mirrors the page: one bar per colour, its HEX riding inside it, and a
+     quiet footer with the name and the palette's own link. */
+  function drawPaletteImage() {
+    const width = 1080;
+    const barHeight = 224;
+    const footer = 132;
+    const height = barHeight * 5 + footer;
 
-    const strips = state.palette.map((color, index) => {
-      const y = index * strip;
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+
+    ctx.fillStyle = "#f7f5f2";
+    ctx.fillRect(0, 0, width, height);
+
+    const font = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+
+    state.palette.forEach((color, index) => {
+      const y = index * barHeight;
+      ctx.fillStyle = color.hex;
+      ctx.fillRect(0, y, width, barHeight);
+
       const ink = readableInk(color.hex);
-      return [
-        '<rect x="0" y="' + y + '" width="' + width + '" height="' + strip + '" fill="' + color.hex + '"/>',
-        '<text x="48" y="' + (y + strip / 2 + 12) + '" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="' + ink + '">' + labelFor(color.hex) + "</text>",
-        '<text x="' + (width - 48) + '" y="' + (y + strip / 2 + 10) + '" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="' + ink + '" opacity="0.75">colorim</text>'
-      ].join("");
-    }).join("");
+      ctx.fillStyle = ink;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.font = "700 46px " + font;
+      ctx.fillText(color.hex.toUpperCase(), 56, y + barHeight / 2);
 
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + " " + height + '">' + strips + "</svg>";
+      if (color.locked) {
+        // a tiny lock, so a saved palette still reads as "these were chosen"
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 4;
+        ctx.strokeRect(width - 84, y + barHeight / 2 - 26, 30, 26);
+        ctx.beginPath();
+        ctx.arc(width - 69, y + barHeight / 2 - 26, 13, Math.PI, 0);
+        ctx.stroke();
+      }
+    });
+
+    // footer
+    ctx.fillStyle = "#f7f5f2";
+    ctx.fillRect(0, barHeight * 5, width, footer);
+
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+    ctx.font = "800 34px " + font;
+    ctx.fillStyle = "#17161a";
+    const head = "color";
+    ctx.fillText(head, 56, barHeight * 5 + footer / 2);
+    const headWidth = ctx.measureText(head).width;
+    ctx.fillStyle = "#b4603c";
+    ctx.fillText("imot", 56 + headWidth, barHeight * 5 + footer / 2);
+
+    ctx.textAlign = "right";
+    ctx.font = "600 22px " + font;
+    ctx.fillStyle = "rgba(23,22,26,0.55)";
+    const codes = state.palette.map((c) => c.hex.slice(1)).join("-");
+    ctx.fillText(codes, width - 56, barHeight * 5 + footer / 2);
+
+    return canvas;
   }
 
-  function downloadSvg() {
-    const blob = new Blob([paletteSvg()], { type: "image/svg+xml" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "colorim-" + state.palette.map((c) => c.hex.slice(1)).join("-") + ".svg";
-    document.body.appendChild(link);
-    link.click();
-    window.setTimeout(() => {
-      URL.revokeObjectURL(url);
-      link.remove();
-    }, 2000);
-    showToast("SVG downloaded");
+  function paletteImageBlob() {
+    const canvas = drawPaletteImage();
+    return new Promise((resolve, reject) => {
+      canvas.toBlob((blob) => {
+        if (blob) resolve(blob);
+        else reject(new Error("Could not encode the image"));
+      }, "image/png");
+    });
   }
 
-  function sharePalette() {
-    const url = shareUrl();
-    const text = "colour palette: " + state.palette.map((c) => c.hex.toUpperCase()).join(", ");
-    if (navigator.share) {
-      navigator.share({ title: "colorim palette", text, url }).catch((error) => {
-        if (error && error.name === "AbortError") return;
-        copyText(url, "Link copied");
+  /* Built ahead of the tap: Android only opens the sheet while the tap's activation lives,
+     and awaiting an encode first is exactly how that gets lost. */
+  let cachedShareFile = null;
+  let cachedShareKey = "";
+  let warmTimer = 0;
+
+  function warmShareImage() {
+    const key = state.palette.map((c) => c.hex).join(",");
+    if (key === cachedShareKey && cachedShareFile) return;
+    window.clearTimeout(warmTimer);
+    warmTimer = window.setTimeout(() => {
+      paletteImageBlob().then((blob) => {
+        if (state.palette.map((c) => c.hex).join(",") !== key) return;
+        cachedShareFile = new File([blob], imageFileName(), { type: "image/png" });
+        cachedShareKey = key;
+      }).catch(() => {
+        /* the tap will try again */
       });
+    }, 250);
+  }
+
+  function imageFileName() {
+    return "colorimot-" + state.palette.map((c) => c.hex.slice(1)).join("-") + ".png";
+  }
+
+  function shareText() {
+    return "Palette: " + state.palette.map((c) => c.hex.toUpperCase()).join(", ") + "\n" + shareUrl();
+  }
+
+  function downloadImage() {
+    paletteImageBlob().then((blob) => {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = imageFileName();
+      document.body.appendChild(link);
+      link.click();
+      window.setTimeout(() => {
+        URL.revokeObjectURL(url);
+        link.remove();
+      }, 2000);
+      showToast("Image downloaded");
+    }).catch(() => showToast("Could not build the image"));
+  }
+
+  /* Shares the picture when the browser takes files, and the codes plus link otherwise.
+     The sheet is opened from the tap itself, never after an await. */
+  function shareImage() {
+    const text = shareText();
+    const url = shareUrl();
+
+    const shareLink = () => {
+      if (navigator.share) {
+        navigator.share({ title: "colorimot palette", text, url }).catch((error) => {
+          if (error && error.name === "AbortError") return;
+          copyText(text, "Palette copied");
+        });
+        return;
+      }
+      copyText(text, "Palette copied");
+    };
+
+    const send = (file) => {
+      if (!navigator.share || !navigator.canShare || !navigator.canShare({ files: [file] })) {
+        downloadImage();
+        shareLink();
+        return;
+      }
+      navigator.share({ files: [file], title: "colorimot palette", text })
+        .catch((error) => {
+          if (error && error.name === "AbortError") return;
+          shareLink();
+        });
+    };
+
+    if (cachedShareFile && cachedShareKey === state.palette.map((c) => c.hex).join(",")) {
+      send(cachedShareFile);
       return;
     }
-    copyText(url, "Link copied");
+
+    paletteImageBlob().then((blob) => send(new File([blob], imageFileName(), { type: "image/png" })))
+      .catch(() => shareLink());
   }
 
   /* ================================================================== events */
   els.generate.addEventListener("click", () => generate(true));
+  document.getElementById("share-image").addEventListener("click", shareImage);
   document.getElementById("generate-fab").addEventListener("click", () => generate(true));
   els.undo.addEventListener("click", undo);
   els.redo.addEventListener("click", redo);
 
   els.mood.addEventListener("change", () => {
+    // A style is a setting, not an action: it applies to the next Generate.
     state.mood = els.mood.value;
-    generate(true);
+    save();
+    showToast("Mood: " + els.mood.options[els.mood.selectedIndex].text + " — press Generate");
   });
 
   els.menuBtn.addEventListener("click", () => {
@@ -1075,8 +1194,8 @@
     const action = button.getAttribute("data-act");
     if (action === "copy-hex") copyText(state.palette.map((c) => c.hex.toUpperCase()).join(", "), "HEX codes copied");
     if (action === "copy-css") copyText(cssVariables(), "CSS variables copied");
-    if (action === "svg") downloadSvg();
-    if (action === "share") sharePalette();
+    if (action === "png") downloadImage();
+    if (action === "link") copyText(shareUrl(), "Link copied");
   });
 
   document.addEventListener("keydown", (event) => {

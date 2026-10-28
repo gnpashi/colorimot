@@ -1,4 +1,4 @@
-# colorim
+# colorimot
 
 A single-file palette generator that uses real colour-harmony maths instead of five random
 RGB values. Vanilla HTML/CSS/JS, no build step, no dependencies, no network requests.
@@ -14,7 +14,8 @@ RGB values. Vanilla HTML/CSS/JS, no build step, no dependencies, no network requ
   hues, a single chroma outlier, accidental near-blacks, and hues that drift away from the
   strategy.
 - Lock any colour (or all five) and the rest is generated around your choice.
-- Copy HEX, copy CSS variables, download an SVG, share a link that recreates the palette.
+- Copy HEX, copy CSS variables, download a PNG, and share an image of the palette
+  together with all five codes and a link that recreates it.
 - Undo/redo, localStorage persistence, and a URL palette always wins over stored state.
 
 ## Keyboard
