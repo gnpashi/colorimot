@@ -1186,8 +1186,14 @@
   }
 
   /* ================================================================== actions */
+  /* Darkest first. Locked colours keep their slot, so nothing jumps under the finger. */
+  function sortedByLightness(colors) {
+    if (colors.some((c) => c.locked)) return colors;
+    return colors.slice().sort((a, b) => hexToOklch(b.hex).L - hexToOklch(a.hex).L);
+  }
+
   function generate() {
-    state.palette = generatePalette(state.mood, state.palette);
+    state.palette = sortedByLightness(generatePalette(state.mood, state.palette));
     render();
     pushHistory();
   }
@@ -1859,7 +1865,7 @@
         { hex: "#c46a4b", locked: false }, { hex: "#2f5d62", locked: false },
         { hex: "#1b2a2f", locked: false }
       ];
-      state.palette = generatePalette(state.mood, state.palette);
+      state.palette = sortedByLightness(generatePalette(state.mood, state.palette));
     }
 
     render();
