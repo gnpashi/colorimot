@@ -14,8 +14,11 @@ RGB values. Vanilla HTML/CSS/JS, no build step, no dependencies, no network requ
   hues, a single chroma outlier, accidental near-blacks, and hues that drift away from the
   strategy.
 - Lock any colour (or all five) and the rest is generated around your choice.
-- Copy HEX, copy CSS variables, download a PNG, and share an image of the palette
-  together with all five codes and a link that recreates it.
+- A Style modal picks the mood, the palette type (analogous, monochromatic, complementary,
+  split, triadic, curated) and the app appearance (auto/light/dark). Settings apply to the
+  next Generate.
+- One Share button holds everything: share the palette as an image, copy the HEX codes, copy
+  CSS variables, download a PNG, or copy the link.
 - Undo/redo, localStorage persistence, and a URL palette always wins over stored state.
 
 ## Keyboard

@@ -17,9 +17,23 @@
     --ink-soft: #5f5c66;
     --line: rgba(23, 22, 26, 0.12);
     --accent: #17161a;
+    --accent-ink: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f4f2ef;
     --radius: 14px;
     --bar-h: 60px;
     --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  :root[data-theme="dark"] {
+    --bar: #141317;
+    --ink: #f4f2ee;
+    --ink-soft: #a9a4b2;
+    --line: rgba(244, 242, 238, 0.16);
+    --accent: #f4f2ee;
+    --accent-ink: #141317;
+    --surface: #1d1c22;
+    --surface-2: #26252c;
   }
 
   * { box-sizing: border-box; }
@@ -79,7 +93,7 @@
     height: 38px;
     border-radius: 11px;
     border: 1px solid var(--line);
-    background: #fff;
+    background: var(--surface);
     color: var(--ink);
     cursor: pointer;
     transition: transform 120ms var(--ease), background 160ms ease, border-color 160ms ease, opacity 160ms ease;
@@ -93,11 +107,11 @@
     font-weight: 700;
     font-size: 14px;
     background: var(--accent);
-    color: #fff;
+    color: var(--accent-ink);
     border-color: transparent;
   }
 
-  .icon-btn:hover, .ghost:hover { background: #fff; border-color: rgba(23, 22, 26, 0.24); }
+  .icon-btn:hover, .ghost:hover { background: var(--surface); border-color: rgba(23, 22, 26, 0.24); }
   .primary:hover { transform: translateY(-1px); }
   .icon-btn:active, .ghost:active, .primary:active { transform: translateY(1px) scale(0.99); }
   .icon-btn:disabled, .ghost:disabled { opacity: 0.35; cursor: default; transform: none; }
@@ -109,7 +123,7 @@
     padding: 0 30px 0 11px;
     border-radius: 11px;
     border: 1px solid var(--line);
-    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317161a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center / 15px;
+    background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317161a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center / 15px;
     appearance: none;
     -webkit-appearance: none;
     font-size: 13.5px;
@@ -183,6 +197,102 @@
 
   .tool.is-locked { background: color-mix(in srgb, currentColor 26%, transparent); }
 
+  /* ---------------------------------------------------------------- modal */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    background: rgba(15, 14, 18, 0.42);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    animation: fade 160ms var(--ease);
+  }
+
+  .modal[hidden] { display: none; }
+
+  .modal-card {
+    width: min(460px, 100%);
+    max-height: calc(100dvh - 36px);
+    overflow: auto;
+    padding: 18px 18px 16px;
+    border-radius: 20px;
+    background: var(--bar);
+    border: 1px solid var(--line);
+    box-shadow: 0 40px 80px -40px rgba(15, 14, 18, 0.7);
+    animation: rise 200ms var(--ease);
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .modal-head h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+
+  .modal-block { margin-bottom: 16px; }
+
+  .modal-block h3 {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .chip {
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms var(--ease);
+  }
+
+  .chip:hover { border-color: rgba(127, 127, 137, 0.5); }
+  .chip:active { transform: scale(0.97); }
+
+  .chip[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: transparent;
+    color: var(--accent-ink);
+  }
+
+  .modal-note {
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+
+  .modal-foot {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px) scale(0.99); } to { opacity: 1; transform: none; } }
+
   /* ---------------------------------------------------------------- menu */
   .menu {
     position: absolute;
@@ -192,7 +302,7 @@
     width: 232px;
     padding: 6px;
     border-radius: var(--radius);
-    background: #fff;
+    background: var(--surface);
     border: 1px solid var(--line);
     box-shadow: 0 24px 48px -28px rgba(23, 22, 26, 0.5);
     animation: pop 160ms var(--ease);
@@ -215,7 +325,7 @@
     cursor: pointer;
   }
 
-  .menu button:hover { background: #f4f2ef; }
+  .menu button:hover { background: var(--surface-2); }
   .menu button svg { width: 16px; height: 16px; color: var(--ink-soft); }
 
   @keyframes pop {
@@ -331,15 +441,10 @@
     </button>
   </div>
 
-  <label for="mood" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Mood</label>
-  <select id="mood" aria-label="Palette mood">
-    <option value="surprise">Surprise Me</option>
-    <option value="soft">Soft</option>
-    <option value="vibrant">Vibrant</option>
-    <option value="earthy">Earthy</option>
-    <option value="dark">Dark</option>
-    <option value="retro">Retro</option>
-  </select>
+  <button class="ghost" id="style-btn" type="button" aria-haspopup="dialog" title="Style">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-6M4 9V3M12 21v-9M12 6V3M20 21v-4M20 11V3"></path><path d="M2 15h4M10 6h4M18 17h4"></path></svg>
+    <span id="style-label">Style</span>
+  </button>
 
   <button class="ghost" id="menu-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Share">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"></circle><circle cx="6" cy="12" r="2.6"></circle><circle cx="18" cy="19" r="2.6"></circle><path d="m8.3 10.7 7.4-4.4M8.3 13.3l7.4 4.4"></path></svg>
@@ -352,26 +457,59 @@
   </button>
 </header>
 
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card" role="document">
+    <header class="modal-head">
+      <h2 id="modal-title">Style</h2>
+      <button class="icon-btn" id="modal-close" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+      </button>
+    </header>
+
+    <section class="modal-block">
+      <h3>Mood</h3>
+      <div class="chips" id="chips-mood" role="group" aria-label="Mood"></div>
+    </section>
+
+    <section class="modal-block">
+      <h3>Palette type</h3>
+      <div class="chips" id="chips-harmony" role="group" aria-label="Palette type"></div>
+    </section>
+
+    <section class="modal-block">
+      <h3>Appearance</h3>
+      <div class="chips" id="chips-theme" role="group" aria-label="Appearance"></div>
+    </section>
+
+    <p class="modal-note">Settings apply to the next Generate.</p>
+
+    <footer class="modal-foot">
+      <button class="ghost" id="modal-reset" type="button">Reset</button>
+      <button class="primary" id="modal-done" type="button">Done</button>
+    </footer>
+  </div>
+</div>
+
 <div class="menu" id="menu" hidden role="menu" aria-label="Share palette">
-  <button type="button" role="menuitem" data-act="share">
+  <button class="menu-item" type="button" role="menuitem" data-act="share">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"></circle><circle cx="6" cy="12" r="2.6"></circle><circle cx="18" cy="19" r="2.6"></circle><path d="m8.3 10.7 7.4-4.4M8.3 13.3l7.4 4.4"></path></svg>
-    Share palette as image
+    <span>Share palette as image</span>
   </button>
-  <button type="button" role="menuitem" data-act="copy-hex">
+  <button class="menu-item" type="button" role="menuitem" data-act="copy-hex">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
-    Copy all HEX codes
+    <span>Copy all HEX codes</span>
   </button>
-  <button type="button" role="menuitem" data-act="copy-css">
+  <button class="menu-item" type="button" role="menuitem" data-act="copy-css">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 8-4 4 4 4"></path><path d="m15 8 4 4-4 4"></path></svg>
-    Copy CSS variables
+    <span>Copy CSS variables</span>
   </button>
-  <button type="button" role="menuitem" data-act="png">
+  <button class="menu-item" type="button" role="menuitem" data-act="png">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="8.6" cy="9.4" r="1.7"></circle><path d="m4 17 4.6-4.6a1.6 1.6 0 0 1 2.2 0L16 17"></path><path d="m14.4 14.6 1.9-1.9a1.6 1.6 0 0 1 2.2 0L20 14.3"></path></svg>
-    Download image (PNG)
+    <span>Download image (PNG)</span>
   </button>
-  <button type="button" role="menuitem" data-act="link">
+  <button class="menu-item" type="button" role="menuitem" data-act="link">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"></path><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"></path></svg>
-    Copy palette link
+    <span>Copy palette link</span>
   </button>
 </div>
 
@@ -528,7 +666,7 @@
     soft:     { L: [0.68, 0.94], C: [0.025, 0.1], curve: 0.16, neutral: 0.3, hues: null },
     vibrant:  { L: [0.5, 0.8],  C: [0.12, 0.27], curve: 0.2, neutral: 0.06, hues: null },
     earthy:   { L: [0.32, 0.74], C: [0.035, 0.13], curve: 0.2, neutral: 0.24, hues: [18, 40, 62, 88, 140, 165] },
-    dark:     { L: [0.16, 0.5], C: [0.03, 0.16], curve: 0.16, neutral: 0.22, hues: null },
+    dark:     { L: [0.2, 0.62], C: [0.03, 0.16], curve: 0.2, neutral: 0.22, hues: null },
     retro:    { L: [0.52, 0.82], C: [0.05, 0.15], curve: 0.18, neutral: 0.14, hues: [8, 28, 45, 168, 192, 348] }
   };
 
@@ -562,7 +700,10 @@
   /* Builds one candidate: hues from the strategy, lightness from a curve, chroma from the mood. */
   function buildCandidate(mood, locked) {
     const profile = MOODS[mood] || MOODS.surprise;
-    const strategy = weightedPick(STRATEGIES.map((s) => [s, s.weight]));
+    const allowed = state.harmony === "any"
+      ? STRATEGIES
+      : STRATEGIES.filter((s) => s.name === state.harmony);
+    const strategy = weightedPick((allowed.length ? allowed : STRATEGIES).map((s) => [s, s.weight]));
 
     const anchors = locked.filter(Boolean).map((hex) => hexToOklch(hex));
     let baseHue;
@@ -590,7 +731,10 @@
       const offset = strategy.hueSet[slot] * 360 + between(-hueJitter, hueJitter);
       const hue = (baseHue + offset + 360) % 360;
 
-      let lightness = clamp(between(profile.L[0], profile.L[1]) + curve[i], 0.14, 0.95);
+      // Stay inside the mood's own range: a "dark" palette should not collapse into black.
+      const floor = Math.max(0.11, profile.L[0] - 0.03);
+      const ceiling = Math.min(0.95, profile.L[1] + 0.05);
+      let lightness = clamp(between(profile.L[0], profile.L[1]) + curve[i], floor, ceiling);
 
       // Curated palettes get a real neutral and one confident accent.
       const wantsNeutral = strategy.name === "curated" && slot === 3;
@@ -675,6 +819,7 @@
     if (maxC < 0.09 && mood !== "earthy") return null;               // no colour at all
 
     if (mood !== "dark" && darkest < 0.2) return null;                // accidental near-black
+    if (mood === "dark" && lightest < 0.42) return null;              // a dark set still needs a light note
 
     if (!followsHarmony(labs, candidate.strategy, candidate.baseHue)) return null;
 
@@ -736,6 +881,8 @@
   const state = {
     palette: [],
     mood: "surprise",
+    harmony: "any",
+    theme: "auto",
     history: [],
     index: -1
   };
@@ -743,7 +890,6 @@
   const els = {
     palette: document.getElementById("palette"),
     generate: document.getElementById("generate"),
-    mood: document.getElementById("mood"),
     undo: document.getElementById("undo"),
     redo: document.getElementById("redo"),
     menu: document.getElementById("menu"),
@@ -760,7 +906,9 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         palette: state.palette.map((c) => ({ hex: c.hex, locked: !!c.locked })),
-        mood: state.mood
+        mood: state.mood,
+        harmony: state.harmony,
+        theme: state.theme
       }));
     } catch (error) {
       /* private mode: the palette simply will not survive a refresh */
@@ -778,7 +926,12 @@
         locked: !!(entry && entry.locked)
       }));
       if (palette.some((c) => !c.hex)) return null;
-      return { palette, mood: MOODS[saved.mood] ? saved.mood : "surprise" };
+      return {
+        palette,
+        mood: MOODS[saved.mood] ? saved.mood : "surprise",
+        harmony: HARMONY_OPTIONS.some((o) => o.value === saved.harmony) ? saved.harmony : "any",
+        theme: ["auto", "light", "dark"].includes(saved.theme) ? saved.theme : "auto"
+      };
     } catch (error) {
       return null;
     }
@@ -850,7 +1003,7 @@
       copy.innerHTML = COPY_ICON;
       copy.setAttribute("aria-label", "Copy " + color.hex.toUpperCase());
       copy.title = "Copy HEX";
-      copy.addEventListener("click", () => copyText(color.hex.toUpperCase(), "Copied " + color.hex.toUpperCase()));
+      copy.addEventListener("click", () => copyText(color.hex.toUpperCase(), copy));
 
       tools.append(lock, copy);
       inner.append(hex, tools);
@@ -861,9 +1014,9 @@
     els.palette.replaceChildren(...nodes);
     els.undo.disabled = state.index <= 0;
     els.redo.disabled = state.index >= state.history.length - 1;
-    els.mood.value = state.mood;
+    const styleLabel = document.getElementById("style-label");
+    if (styleLabel) styleLabel.textContent = MOOD_LABELS[state.mood] || "Style";
     warmShareImage();
-    document.documentElement.style.setProperty("--ink", "#17161a");
   }
 
   /* ================================================================== history */
@@ -896,29 +1049,25 @@
     if (state.index <= 0) return;
     state.index -= 1;
     restore(state.history[state.index]);
-    showToast("Undone");
   }
 
   function redo() {
     if (state.index >= state.history.length - 1) return;
     state.index += 1;
     restore(state.history[state.index]);
-    showToast("Redone");
   }
 
   /* ================================================================== actions */
-  function generate(announce) {
+  function generate() {
     state.palette = generatePalette(state.mood, state.palette);
     render();
     pushHistory();
-    if (announce) showToast("New palette");
   }
 
   function toggleLock(index) {
     state.palette[index].locked = !state.palette[index].locked;
     render();
     pushHistory();
-    showToast(state.palette[index].locked ? "Locked " + state.palette[index].hex.toUpperCase() : "Unlocked");
   }
 
   function setColor(index, hex) {
@@ -950,8 +1099,9 @@
     setColor(pickerTarget, event.target.value);
   });
 
-  function copyText(text, message) {
-    const done = () => showToast(message || "Copied");
+  /* Copying confirms itself on the control that was pressed - no toast, no badge. */
+  function copyText(text, control) {
+    const done = () => { if (control) flashControl(control); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(() => legacyCopy(text, done));
       return;
@@ -971,9 +1121,35 @@
       const ok = document.execCommand("copy");
       area.remove();
       if (ok) done();
-      else showToast("Copy failed");
     } catch (error) {
-      showToast("Copy failed");
+      /* nothing to confirm */
+    }
+  }
+
+  function flashControl(control) {
+    if (control.classList.contains("tool")) {
+      if (control.dataset.busy) return;
+      control.dataset.busy = "1";
+      const original = control.innerHTML;
+      control.innerHTML = CHECK_ICON;
+      window.setTimeout(() => {
+        control.innerHTML = original;
+        delete control.dataset.busy;
+      }, 1000);
+      return;
+    }
+
+    if (control.classList.contains("menu-item") && !control.dataset.busy) {
+      control.dataset.busy = "1";
+      const label = control.querySelector("span");
+      const text = label ? label.textContent : control.textContent;
+      if (label) label.textContent = "Copied";
+      else control.textContent = "Copied";
+      window.setTimeout(() => {
+        if (label) label.textContent = text;
+        else control.textContent = text;
+        delete control.dataset.busy;
+      }, 1000);
     }
   }
 
@@ -1159,16 +1335,117 @@
   }
 
   /* ================================================================== events */
-  els.generate.addEventListener("click", () => generate(true));
-  document.getElementById("generate-fab").addEventListener("click", () => generate(true));
+  els.generate.addEventListener("click", () => generate());
+  document.getElementById("generate-fab").addEventListener("click", () => generate());
   els.undo.addEventListener("click", undo);
   els.redo.addEventListener("click", redo);
 
-  els.mood.addEventListener("change", () => {
-    // A style is a setting, not an action: it applies to the next Generate.
-    state.mood = els.mood.value;
+  /* Style lives in a modal: settings are a preference, applied by the next Generate. */
+  const MOOD_LABELS = {
+    surprise: "Surprise", soft: "Soft", vibrant: "Vibrant",
+    earthy: "Earthy", dark: "Dark", retro: "Retro"
+  };
+
+  const HARMONY_OPTIONS = [
+    { value: "any", label: "Surprise me" },
+    { value: "analogous", label: "Analogous" },
+    { value: "monochrome", label: "Monochromatic" },
+    { value: "complement", label: "Complementary" },
+    { value: "split", label: "Split complementary" },
+    { value: "triad", label: "Triadic" },
+    { value: "curated", label: "Curated + neutral" }
+  ];
+
+  const elsModal = {
+    modal: document.getElementById("modal"),
+    open: document.getElementById("style-btn"),
+    close: document.getElementById("modal-close"),
+    done: document.getElementById("modal-done"),
+    reset: document.getElementById("modal-reset"),
+    moods: document.getElementById("chips-mood"),
+    harmonies: document.getElementById("chips-harmony"),
+    themes: document.getElementById("chips-theme")
+  };
+
+  let draft = { mood: state.mood, harmony: state.harmony, theme: state.theme };
+
+  function chip(label, pressed, onPick) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "chip";
+    button.textContent = label;
+    button.setAttribute("aria-pressed", pressed ? "true" : "false");
+    button.addEventListener("click", onPick);
+    return button;
+  }
+
+  function renderModal() {
+    elsModal.moods.replaceChildren(...Object.keys(MOOD_LABELS).map((key) =>
+      chip(MOOD_LABELS[key], draft.mood === key, () => {
+        draft.mood = key;
+        renderModal();
+      })));
+
+    elsModal.harmonies.replaceChildren(...HARMONY_OPTIONS.map((option) =>
+      chip(option.label, draft.harmony === option.value, () => {
+        draft.harmony = option.value;
+        renderModal();
+      })));
+
+    elsModal.themes.replaceChildren(...[
+      { value: "auto", label: "Auto" },
+      { value: "light", label: "Light" },
+      { value: "dark", label: "Dark" }
+    ].map((option) =>
+      chip(option.label, draft.theme === option.value, () => {
+        draft.theme = option.value;
+        applyTheme(draft.theme);
+        renderModal();
+      })));
+  }
+
+  function applyTheme(theme) {
+    const root = document.documentElement;
+    const resolved = theme === "auto"
+      ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+      : theme;
+    root.setAttribute("data-theme", resolved);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", resolved === "dark" ? "#141317" : "#f7f5f2");
+  }
+
+  function openModal() {
+    draft = { mood: state.mood, harmony: state.harmony, theme: state.theme };
+    renderModal();
+    elsModal.modal.hidden = false;
+    elsModal.close.focus();
+  }
+
+  function closeModal() {
+    elsModal.modal.hidden = true;
+    elsModal.open.focus();
+  }
+
+  elsModal.open.addEventListener("click", openModal);
+  elsModal.close.addEventListener("click", closeModal);
+  elsModal.modal.addEventListener("click", (event) => {
+    if (event.target === elsModal.modal) closeModal();
+  });
+
+  elsModal.done.addEventListener("click", () => {
+    state.mood = draft.mood;
+    state.harmony = draft.harmony;
+    state.theme = draft.theme;
+    applyTheme(state.theme);
     save();
-    showToast("Mood: " + els.mood.options[els.mood.selectedIndex].text + " — press Generate");
+    render();
+    closeModal();
+  });
+
+  elsModal.reset.addEventListener("click", () => {
+    draft = { mood: "surprise", harmony: "any", theme: "auto" };
+    applyTheme("auto");
+    renderModal();
   });
 
   els.menuBtn.addEventListener("click", () => {
@@ -1191,14 +1468,18 @@
     els.menuBtn.setAttribute("aria-expanded", "false");
 
     const action = button.getAttribute("data-act");
-    if (action === "copy-hex") copyText(state.palette.map((c) => c.hex.toUpperCase()).join(", "), "HEX codes copied");
-    if (action === "copy-css") copyText(cssVariables(), "CSS variables copied");
+    if (action === "copy-hex") copyText(state.palette.map((c) => c.hex.toUpperCase()).join(", "), button);
+    if (action === "copy-css") copyText(cssVariables(), button);
     if (action === "share") shareImage();
     if (action === "png") downloadImage();
-    if (action === "link") copyText(shareUrl(), "Link copied");
+    if (action === "link") copyText(shareUrl(), button);
   });
 
   document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !elsModal.modal.hidden) {
+      closeModal();
+      return;
+    }
     const target = event.target;
     const typing = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable);
     const meta = event.ctrlKey || event.metaKey;
@@ -1218,7 +1499,7 @@
     }
     if (event.code === "Space" && !typing && !event.ctrlKey && !event.metaKey) {
       event.preventDefault();
-      generate(true);
+      generate();
     }
   });
 
@@ -1227,12 +1508,17 @@
     const fromUrl = paletteFromUrl();
     const stored = load();
 
+    applyTheme(stored ? stored.theme : "auto");
+    state.theme = stored ? stored.theme : "auto";
+
     if (fromUrl) {
       state.palette = fromUrl;
       state.mood = stored ? stored.mood : "surprise";
+      state.harmony = stored ? stored.harmony : "any";
     } else if (stored) {
       state.palette = stored.palette;
       state.mood = stored.mood;
+      state.harmony = stored.harmony;
     } else {
       state.mood = "surprise";
       state.palette = [
