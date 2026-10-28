@@ -19,6 +19,8 @@ RGB values. Vanilla HTML/CSS/JS, no build step, no dependencies, no network requ
   next Generate.
 - One Share button holds everything: share the palette as an image, copy the HEX codes, copy
   CSS variables, download a PNG, or copy the link.
+- Saved palettes: store the ones you like with their own names, load or delete them later.
+- Shades & tints for any colour: ten gamut-safe steps on the same hue, one tap to apply.
 - Undo/redo, localStorage persistence, and a URL palette always wins over stored state.
 
 ## Keyboard

@@ -197,6 +197,87 @@
 
   .tool.is-locked { background: color-mix(in srgb, currentColor 26%, transparent); }
 
+  /* ---------------------------------------------------------------- saved + variations */
+  .saved-list {
+    display: grid;
+    gap: 8px;
+    max-height: min(52dvh, 380px);
+    overflow: auto;
+    margin-bottom: 12px;
+  }
+
+  .saved-row {
+    display: grid;
+    grid-template-columns: 96px 1fr auto auto;
+    align-items: center;
+    gap: 8px;
+    padding: 7px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  .saved-strip {
+    display: flex;
+    height: 34px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .saved-strip span { flex: 1; }
+
+  .saved-name {
+    min-width: 0;
+    padding: 6px 8px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .saved-name:hover, .saved-name:focus { border-color: var(--line); background: var(--surface-2); outline: none; }
+
+  .saved-load, .saved-delete {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--surface-2);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .saved-load:hover, .saved-delete:hover { filter: brightness(0.95); }
+  .saved-load svg, .saved-delete svg { width: 15px; height: 15px; }
+
+  .strip {
+    display: grid;
+    grid-auto-rows: 44px;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .strip button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: transform 120ms var(--ease);
+  }
+
+  .strip button:hover { transform: translateX(2px); }
+  .strip button small { font-weight: 600; opacity: 0.65; font-size: 11px; }
+
   /* ---------------------------------------------------------------- modal */
   .modal {
     position: fixed;
@@ -446,6 +527,10 @@
     <span id="style-label">Style</span>
   </button>
 
+  <button class="icon-btn" id="saved-btn" type="button" aria-haspopup="dialog" aria-label="Saved palettes" title="Saved palettes">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1Z"></path></svg>
+  </button>
+
   <button class="ghost" id="menu-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Share">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"></circle><circle cx="6" cy="12" r="2.6"></circle><circle cx="18" cy="19" r="2.6"></circle><path d="m8.3 10.7 7.4-4.4M8.3 13.3l7.4 4.4"></path></svg>
     <span>Share</span>
@@ -490,6 +575,36 @@
   </div>
 </div>
 
+<div class="modal" id="saved-modal" hidden role="dialog" aria-modal="true" aria-labelledby="saved-title">
+  <div class="modal-card" role="document">
+    <header class="modal-head">
+      <h2 id="saved-title">Saved palettes</h2>
+      <button class="icon-btn" id="saved-close" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+      </button>
+    </header>
+    <div class="saved-list" id="saved-list"></div>
+    <p class="modal-note" id="saved-empty">Nothing saved yet. Use Share → Save this palette.</p>
+    <footer class="modal-foot">
+      <button class="primary" id="saved-save-current" type="button">Save current palette</button>
+    </footer>
+  </div>
+</div>
+
+<div class="modal" id="variations-modal" hidden role="dialog" aria-modal="true" aria-labelledby="variations-title">
+  <div class="modal-card" role="document">
+    <header class="modal-head">
+      <h2 id="variations-title">Shades &amp; tints</h2>
+      <button class="icon-btn" id="variations-close" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+      </button>
+    </header>
+    <p class="modal-note" id="variations-base"></p>
+    <div class="strip" id="variations-strip"></div>
+    <p class="modal-note">Tap a step to use it. The hue stays, the light changes.</p>
+  </div>
+</div>
+
 <div class="menu" id="menu" hidden role="menu" aria-label="Share palette">
   <button class="menu-item" type="button" role="menuitem" data-act="share">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"></circle><circle cx="6" cy="12" r="2.6"></circle><circle cx="18" cy="19" r="2.6"></circle><path d="m8.3 10.7 7.4-4.4M8.3 13.3l7.4 4.4"></path></svg>
@@ -510,6 +625,10 @@
   <button class="menu-item" type="button" role="menuitem" data-act="link">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"></path><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"></path></svg>
     <span>Copy palette link</span>
+  </button>
+  <button class="menu-item" type="button" role="menuitem" data-act="save">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1Z"></path></svg>
+    <span>Save this palette</span>
   </button>
 </div>
 
@@ -962,6 +1081,7 @@
   const LOCK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>';
   const UNLOCK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"></rect><path d="M8 10V7a4 4 0 0 1 7.4-2"></path></svg>';
   const COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>';
+  const SHADES_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M4 12h13M4 18h7"></path><circle cx="18" cy="6" r="2"></circle><circle cx="21" cy="18" r="2"></circle></svg>';
   const CHECK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"></path></svg>';
 
   function render() {
@@ -1005,7 +1125,15 @@
       copy.title = "Copy HEX";
       copy.addEventListener("click", () => copyText(color.hex.toUpperCase(), copy));
 
-      tools.append(lock, copy);
+      const shades = document.createElement("button");
+      shades.type = "button";
+      shades.className = "tool";
+      shades.innerHTML = SHADES_ICON;
+      shades.setAttribute("aria-label", "Shades and tints of " + color.hex.toUpperCase());
+      shades.title = "Shades & tints";
+      shades.addEventListener("click", () => openVariations(index));
+
+      tools.append(lock, shades, copy);
       inner.append(hex, tools);
       swatch.append(inner);
       nodes.push(swatch);
@@ -1334,6 +1462,205 @@
       .catch(() => shareLink());
   }
 
+  /* ================================================================== saved palettes */
+  const SAVED_KEY = "colorimot.saved.v1";
+  let savedPalettes = readSavedPalettes();
+
+  function readSavedPalettes() {
+    try {
+      const raw = localStorage.getItem(SAVED_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(parsed)) return [];
+      return parsed
+        .filter((entry) => entry && Array.isArray(entry.colors) && entry.colors.length === 5)
+        .map((entry) => ({
+          id: String(entry.id || Date.now() + Math.random()),
+          name: String(entry.name || "Palette"),
+          colors: entry.colors.map(normaliseHex).filter(Boolean)
+        }))
+        .filter((entry) => entry.colors.length === 5)
+        .slice(0, 60);
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function writeSavedPalettes() {
+    try {
+      localStorage.setItem(SAVED_KEY, JSON.stringify(savedPalettes));
+    } catch (error) {
+      /* private mode: the list just will not survive a refresh */
+    }
+  }
+
+  const paletteKey = () => state.palette.map((c) => c.hex).join("-");
+
+  function savePalette() {
+    const key = paletteKey();
+    if (savedPalettes.some((entry) => entry.colors.join("-") === key)) return false;
+    savedPalettes.unshift({
+      id: String(Date.now()),
+      name: "Palette " + (savedPalettes.length + 1),
+      colors: state.palette.map((c) => c.hex)
+    });
+    savedPalettes = savedPalettes.slice(0, 60);
+    writeSavedPalettes();
+    renderSavedList();
+    return true;
+  }
+
+  const elsSaved = {
+    modal: document.getElementById("saved-modal"),
+    open: document.getElementById("saved-btn"),
+    close: document.getElementById("saved-close"),
+    list: document.getElementById("saved-list"),
+    empty: document.getElementById("saved-empty"),
+    saveCurrent: document.getElementById("saved-save-current")
+  };
+
+  function renderSavedList() {
+    elsSaved.empty.hidden = savedPalettes.length > 0;
+
+    elsSaved.list.replaceChildren(...savedPalettes.map((entry) => {
+      const row = document.createElement("div");
+      row.className = "saved-row";
+
+      const strip = document.createElement("div");
+      strip.className = "saved-strip";
+      entry.colors.forEach((hex) => {
+        const cell = document.createElement("span");
+        cell.style.background = hex;
+        strip.append(cell);
+      });
+
+      const name = document.createElement("input");
+      name.className = "saved-name";
+      name.value = entry.name;
+      name.setAttribute("aria-label", "Palette name");
+      name.maxLength = 40;
+      name.addEventListener("change", () => {
+        entry.name = name.value.trim() || "Palette";
+        writeSavedPalettes();
+      });
+
+      const load = document.createElement("button");
+      load.type = "button";
+      load.className = "saved-load";
+      load.innerHTML = CHECK_ICON;
+      load.setAttribute("aria-label", "Use " + entry.name);
+      load.title = "Use this palette";
+      load.addEventListener("click", () => {
+        state.palette = entry.colors.map((hex) => ({ hex, locked: false }));
+        render();
+        pushHistory();
+        closeSavedModal();
+      });
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "saved-delete";
+      remove.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13"></path></svg>';
+      remove.setAttribute("aria-label", "Delete " + entry.name);
+      remove.addEventListener("click", () => {
+        savedPalettes = savedPalettes.filter((item) => item.id !== entry.id);
+        writeSavedPalettes();
+        renderSavedList();
+      });
+
+      row.append(strip, name, load, remove);
+      return row;
+    }));
+  }
+
+  function openSavedModal() {
+    renderSavedList();
+    elsSaved.modal.hidden = false;
+    elsSaved.close.focus();
+  }
+
+  function closeSavedModal() {
+    elsSaved.modal.hidden = true;
+    elsSaved.open.focus();
+  }
+
+  elsSaved.open.addEventListener("click", openSavedModal);
+  elsSaved.close.addEventListener("click", closeSavedModal);
+  elsSaved.modal.addEventListener("click", (event) => {
+    if (event.target === elsSaved.modal) closeSavedModal();
+  });
+  elsSaved.saveCurrent.addEventListener("click", () => {
+    const added = savePalette();
+    elsSaved.saveCurrent.textContent = added ? "Saved" : "Already saved";
+    window.setTimeout(() => { elsSaved.saveCurrent.textContent = "Save current palette"; }, 1200);
+  });
+
+  /* ================================================================== shades & tints */
+  const elsVar = {
+    modal: document.getElementById("variations-modal"),
+    close: document.getElementById("variations-close"),
+    strip: document.getElementById("variations-strip"),
+    base: document.getElementById("variations-base")
+  };
+
+  let variationsTarget = -1;
+
+  /* Same hue, walked up and down in OKLCH lightness: real tints and shades, gamut-safe. */
+  function shadesOf(hex) {
+    const { L, C, h } = hexToOklch(hex);
+    const steps = [0.96, 0.9, 0.82, 0.72, 0.62, L, 0.42, 0.33, 0.24, 0.16]
+      // a step that lands on top of the base colour adds nothing
+      .filter((target) => target === L || Math.abs(target - L) > 0.035);
+
+    const seen = new Set();
+    return steps.map((target) => {
+      if (target === L) return hex;                       // the colour itself, character for character
+      const chroma = C * (target > L ? 0.9 : 1.05);
+      return oklchToHex(clamp(target, 0.08, 0.98), Math.min(chroma, 0.33), h);
+    }).filter((shade) => {
+      if (seen.has(shade)) return false;
+      seen.add(shade);
+      return true;
+    });
+  }
+
+  function openVariations(index) {
+    variationsTarget = index;
+    const hex = state.palette[index].hex;
+    elsVar.base.textContent = "Based on " + hex.toUpperCase();
+
+    elsVar.strip.replaceChildren(...shadesOf(hex).map((shade) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.style.background = shade;
+      button.style.color = readableInk(shade);
+
+      const label = document.createElement("span");
+      label.textContent = shade.toUpperCase();
+
+      const hint = document.createElement("small");
+      hint.textContent = shade === hex ? "current" : "";
+
+      button.append(label, hint);
+      button.addEventListener("click", () => {
+        setColor(variationsTarget, shade);
+        closeVariations();
+      });
+      return button;
+    }));
+
+    elsVar.modal.hidden = false;
+    elsVar.close.focus();
+  }
+
+  function closeVariations() {
+    elsVar.modal.hidden = true;
+  }
+
+  elsVar.close.addEventListener("click", closeVariations);
+  elsVar.modal.addEventListener("click", (event) => {
+    if (event.target === elsVar.modal) closeVariations();
+  });
+
   /* ================================================================== events */
   els.generate.addEventListener("click", () => generate());
   document.getElementById("generate-fab").addEventListener("click", () => generate());
@@ -1473,12 +1800,18 @@
     if (action === "share") shareImage();
     if (action === "png") downloadImage();
     if (action === "link") copyText(shareUrl(), button);
+    if (action === "save") {
+      const added = savePalette();
+      button.querySelector("span").textContent = added ? "Saved" : "Already saved";
+      window.setTimeout(() => { button.querySelector("span").textContent = "Save this palette"; }, 1200);
+    }
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !elsModal.modal.hidden) {
-      closeModal();
-      return;
+    if (event.key === "Escape") {
+      if (!elsModal.modal.hidden) { closeModal(); return; }
+      if (!elsSaved.modal.hidden) { closeSavedModal(); return; }
+      if (!elsVar.modal.hidden) { closeVariations(); return; }
     }
     const target = event.target;
     const typing = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable);
