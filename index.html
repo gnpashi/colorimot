@@ -197,6 +197,150 @@
 
   .tool.is-locked { background: color-mix(in srgb, currentColor 26%, transparent); }
 
+  /* ---------------------------------------------------------------- mockups */
+  .mockups {
+    display: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 16px;
+    height: calc(100dvh - var(--bar-h));
+    overflow: auto;
+    background: var(--bar);
+  }
+
+  body.show-mockups .palette { display: none; }
+  body.show-mockups .mockups { display: grid; }
+
+  .frame { margin: 0; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+
+  .frame figcaption {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .app-shell, .landing, .dash {
+    background: var(--mk-bg);
+    color: var(--mk-ink);
+    border: 1px solid var(--mk-line);
+    border-radius: 22px;
+    padding: 14px;
+    min-height: 430px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 28px 56px -40px rgba(0, 0, 0, 0.6);
+  }
+
+  .line { display: block; height: 8px; border-radius: 99px; background: var(--mk-ink); opacity: 0.85; }
+  .line-strong { width: 64%; }
+  .line-soft { width: 42%; height: 7px; opacity: 0.3; }
+
+  .app-top { display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 30px; height: 30px; border-radius: 10px; background: var(--mk-accent); flex: none; }
+  .app-titles { flex: 1; display: grid; gap: 5px; min-width: 0; }
+  .dot-menu { width: 16px; height: 4px; border-radius: 2px; background: var(--mk-ink); opacity: 0.35; flex: none; }
+
+  .app-hero {
+    background: var(--mk-accent);
+    color: var(--mk-accent-ink);
+    border-radius: 16px;
+    padding: 14px;
+    display: grid;
+    gap: 7px;
+  }
+
+  .hero-kicker { display: block; width: 34%; height: 6px; border-radius: 99px; background: currentColor; opacity: 0.55; }
+  .hero-title { display: block; width: 88%; height: 13px; border-radius: 5px; background: currentColor; }
+  .hero-title.short { width: 56%; }
+  .hero-cta { margin-top: 6px; width: 78px; height: 24px; border-radius: 99px; background: var(--mk-bg); opacity: 0.95; }
+
+  .app-list { display: grid; gap: 8px; }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px;
+    border-radius: 12px;
+    background: var(--mk-surface);
+  }
+
+  .row-mark { width: 24px; height: 24px; border-radius: 8px; background: var(--mk-accent); opacity: 0.85; flex: none; }
+  .row-lines { flex: 1; display: grid; gap: 5px; }
+  .row-lines i { display: block; height: 7px; border-radius: 99px; background: var(--mk-ink); }
+  .row-lines i:first-child { width: 62%; opacity: 0.85; }
+  .row-lines i:last-child { width: 38%; opacity: 0.3; }
+
+  .app-tabs {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding-top: 8px;
+    border-top: 1px solid var(--mk-line);
+  }
+
+  .tab { width: 22px; height: 22px; border-radius: 8px; background: var(--mk-ink); opacity: 0.18; }
+  .tab.is-on { background: var(--mk-accent); opacity: 1; }
+
+  .landing-nav { display: flex; align-items: center; gap: 10px; }
+  .logo-dot { width: 22px; height: 22px; border-radius: 7px; background: var(--mk-accent); flex: none; }
+  .landing-links { display: flex; gap: 7px; margin-left: auto; }
+  .landing-links i { display: block; width: 24px; height: 6px; border-radius: 99px; background: var(--mk-ink); opacity: 0.25; }
+  .landing-cta { width: 52px; height: 24px; border-radius: 99px; background: var(--mk-ink); flex: none; }
+
+  .landing-body { margin: auto 0; display: grid; gap: 9px; }
+  .meta {
+    width: 54px;
+    height: 18px;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--mk-accent) 22%, var(--mk-bg));
+  }
+
+  .headline { display: block; height: 19px; width: 94%; border-radius: 6px; background: var(--mk-ink); opacity: 0.92; }
+  .headline.short { width: 62%; }
+  .sub { display: block; height: 9px; width: 82%; border-radius: 99px; background: var(--mk-ink); opacity: 0.3; }
+  .sub.short { width: 54%; }
+
+  .landing-actions { display: flex; gap: 8px; margin-top: 8px; }
+  .button-solid { width: 96px; height: 32px; border-radius: 10px; background: var(--mk-accent); }
+  .button-ghost { width: 78px; height: 32px; border-radius: 10px; border: 1.5px solid var(--mk-ink); opacity: 0.45; }
+
+  .landing-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .landing-cards span { height: 66px; border-radius: 12px; background: var(--mk-surface); border: 1px solid var(--mk-line); }
+
+  .dash-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pill { width: 46px; height: 20px; border-radius: 99px; background: var(--mk-accent); }
+  .dash-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat { background: var(--mk-surface); border-radius: 12px; padding: 10px; display: grid; gap: 6px; }
+  .stat-value { display: block; height: 14px; width: 62%; border-radius: 4px; background: var(--mk-ink); opacity: 0.9; }
+  .stat-label { display: block; height: 6px; width: 82%; border-radius: 99px; background: var(--mk-ink); opacity: 0.3; }
+
+  .dash-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 118px;
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--mk-surface);
+  }
+
+  .dash-chart span { flex: 1; height: var(--h); border-radius: 6px 6px 3px 3px; background: var(--mk-accent); opacity: 0.92; }
+  .dash-chart span:nth-child(4) { background: var(--mk-ink); opacity: 0.8; }
+
+  .dash-rows { display: grid; gap: 7px; margin-top: auto; }
+  .dash-rows span { height: 9px; border-radius: 99px; background: var(--mk-ink); opacity: 0.16; }
+  .dash-rows span:nth-child(2) { width: 88%; }
+  .dash-rows span:nth-child(3) { width: 74%; }
+
+  @media (max-width: 900px), (orientation: portrait) and (max-width: 1000px) {
+    .mockups { grid-template-columns: 1fr; height: auto; padding: 14px 14px 96px; }
+    .app-shell, .landing, .dash { min-height: 0; }
+  }
+
   /* ---------------------------------------------------------------- saved + variations */
   .saved-list {
     display: grid;
@@ -527,6 +671,10 @@
     <span id="style-label">Style</span>
   </button>
 
+  <button class="icon-btn" id="preview-btn" type="button" aria-pressed="false" aria-label="Preview in a mockup" title="Preview in a mockup">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="2.8"></circle></svg>
+  </button>
+
   <button class="icon-btn" id="saved-btn" type="button" aria-haspopup="dialog" aria-label="Saved palettes" title="Saved palettes">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1Z"></path></svg>
   </button>
@@ -633,6 +781,87 @@
 </div>
 
 <main class="palette" id="palette" aria-label="Current palette"></main>
+
+<section class="mockups" id="mockups" aria-label="Palette preview" hidden>
+  <figure class="frame frame-app">
+    <div class="app-shell">
+      <div class="app-top">
+        <span class="avatar"></span>
+        <div class="app-titles">
+          <span class="line line-strong"></span>
+          <span class="line line-soft"></span>
+        </div>
+        <span class="dot-menu"></span>
+      </div>
+
+      <div class="app-hero">
+        <span class="hero-kicker"></span>
+        <span class="hero-title"></span>
+        <span class="hero-title short"></span>
+        <span class="hero-cta"></span>
+      </div>
+
+      <div class="app-list">
+        <div class="row"><span class="row-mark"></span><span class="row-lines"><i></i><i></i></span></div>
+        <div class="row"><span class="row-mark"></span><span class="row-lines"><i></i><i></i></span></div>
+        <div class="row"><span class="row-mark"></span><span class="row-lines"><i></i><i></i></span></div>
+      </div>
+
+      <div class="app-tabs">
+        <span class="tab is-on"></span><span class="tab"></span><span class="tab"></span><span class="tab"></span>
+      </div>
+    </div>
+    <figcaption>App screen</figcaption>
+  </figure>
+
+  <figure class="frame frame-landing">
+    <div class="landing">
+      <div class="landing-nav">
+        <span class="logo-dot"></span>
+        <span class="line line-strong"></span>
+        <span class="landing-links"><i></i><i></i><i></i></span>
+        <span class="landing-cta"></span>
+      </div>
+      <div class="landing-body">
+        <span class="meta">New</span>
+        <span class="headline"></span>
+        <span class="headline short"></span>
+        <span class="sub"></span>
+        <span class="sub short"></span>
+        <div class="landing-actions">
+          <span class="button-solid"></span>
+          <span class="button-ghost"></span>
+        </div>
+      </div>
+      <div class="landing-cards">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <figcaption>Landing page</figcaption>
+  </figure>
+
+  <figure class="frame frame-dashboard">
+    <div class="dash">
+      <div class="dash-top">
+        <span class="line line-strong"></span>
+        <span class="pill"></span>
+      </div>
+      <div class="dash-stats">
+        <div class="stat"><span class="stat-value"></span><span class="stat-label"></span></div>
+        <div class="stat"><span class="stat-value"></span><span class="stat-label"></span></div>
+        <div class="stat"><span class="stat-value"></span><span class="stat-label"></span></div>
+      </div>
+      <div class="dash-chart">
+        <span style="--h: 42%"></span><span style="--h: 66%"></span><span style="--h: 38%"></span>
+        <span style="--h: 82%"></span><span style="--h: 54%"></span><span style="--h: 72%"></span>
+      </div>
+      <div class="dash-rows">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <figcaption>Dashboard</figcaption>
+  </figure>
+</section>
 
 <button class="primary fab" id="generate-fab" type="button">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20 21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg>
@@ -1145,6 +1374,7 @@
     const styleLabel = document.getElementById("style-label");
     if (styleLabel) styleLabel.textContent = MOOD_LABELS[state.mood] || "Style";
     warmShareImage();
+    refreshMockups();
   }
 
   /* ================================================================== history */
@@ -1666,6 +1896,67 @@
   elsVar.modal.addEventListener("click", (event) => {
     if (event.target === elsVar.modal) closeVariations();
   });
+
+  /* ================================================================== mockups */
+  let mockupView = false;
+
+  const elsMock = {
+    section: document.getElementById("mockups"),
+    button: document.getElementById("preview-btn")
+  };
+
+  /* Which colour plays which part: lightest becomes the page, darkest the ink, the most
+     saturated one the accent. No decorative colours invented - it is the palette or nothing. */
+  function applyMockupRoles() {
+    const items = state.palette.map((c) => {
+      const lch = hexToOklch(c.hex);
+      return { hex: c.hex, L: lch.L, C: lch.C };
+    });
+
+    const byLight = items.slice().sort((a, b) => b.L - a.L);
+    const byChroma = items.slice().sort((a, b) => b.C - a.C);
+
+    let bg = byLight[0].hex;
+    let surface = byLight[1] ? byLight[1].hex : bg;
+    let ink = byLight[byLight.length - 1].hex;
+    let accent = byChroma[0].hex;
+
+    // A palette that has no light end still has to be readable: flip it.
+    if (contrastRatio(bg, ink) < 4.5) {
+      bg = byLight[byLight.length - 1].hex;
+      surface = byLight[byLight.length - 2] ? byLight[byLight.length - 2].hex : bg;
+      ink = byLight[0].hex;
+    }
+
+    if (accent === bg || accent === ink) {
+      accent = byLight[1] ? byLight[1].hex : accent;
+    }
+
+    const accentInk = contrastRatio(accent, "#ffffff") >= contrastRatio(accent, "#000000") ? "#ffffff" : "#101014";
+
+    elsMock.section.style.setProperty("--mk-bg", bg);
+    elsMock.section.style.setProperty("--mk-surface", surface);
+    elsMock.section.style.setProperty("--mk-ink", ink);
+    elsMock.section.style.setProperty("--mk-accent", accent);
+    elsMock.section.style.setProperty("--mk-accent-ink", accentInk);
+    elsMock.section.style.setProperty("--mk-line", "color-mix(in srgb, " + ink + " 14%, " + bg + ")");
+  }
+
+  function refreshMockups() {
+    if (!mockupView) return;
+    applyMockupRoles();
+  }
+
+  function toggleMockups() {
+    mockupView = !mockupView;
+    document.body.classList.toggle("show-mockups", mockupView);
+    elsMock.section.hidden = !mockupView;
+    elsMock.button.setAttribute("aria-pressed", mockupView ? "true" : "false");
+    elsMock.button.setAttribute("aria-label", mockupView ? "Back to the palette" : "Preview in a mockup");
+    if (mockupView) applyMockupRoles();
+  }
+
+  elsMock.button.addEventListener("click", toggleMockups);
 
   /* ================================================================== events */
   els.generate.addEventListener("click", () => generate());
